@@ -1,2 +1,2 @@
 # Masago-todo-project
-My todo project lab 1
+My CSE3101 todo project lab 1
