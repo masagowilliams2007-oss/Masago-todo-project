@@ -1,2 +1,2 @@
-# Masago-todo-project
+# MASAGO_TODO_APP_GITHUB_REPO_URL
 My CSE3101 todo project lab 1
