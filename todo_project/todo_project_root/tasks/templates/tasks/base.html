@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Todo{% endblock %}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 0 auto; padding: 1rem; color: #222; }
+    nav { display: flex; gap: 1rem; padding-bottom: .75rem; border-bottom: 1px solid #ddd; margin-bottom: 1rem; }
+    nav a { text-decoration: none; color: #ca1262; }
+    ul.tasks { list-style: none; padding: 0; }
+    ul.tasks li { display: flex; align-items: center; gap: .75rem; padding: .5rem 0; border-bottom: 1px solid #eee; }
+    ul.tasks .title { flex: 1; }
+    .done { text-decoration: line-through; color: #1f17c1; }
+    .messages { list-style: none; padding: 0; }
+    .messages li { background: #e6f4ea; padding: .5rem .75rem; border-radius: 4px; margin-bottom: .5rem; }
+    .errorlist { color: #8700b0; padding-left: 1rem; margin: .25rem 0; }
+    .field { margin-bottom: 1rem; }
+    .field label { display: block; font-weight: 600; margin-bottom: .25rem; }
+    input[type=text], textarea { width: 100%; padding: .4rem; box-sizing: border-box; }
+    button, .btn { padding: .4rem .8rem; border: 1px solid #e8ebf0; background: #1a56c4; color: #fff; border-radius: 4px; text-decoration: none; cursor: pointer; font-size: .95rem; }
+    .btn-secondary { background: #fff; color: #f25ce3; }
+    .btn-danger { background: #00b08d; border-color: #29b000; }
+    form.inline { display: inline; }
+    .meta { color: #666; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="{% url 'tasks:list' %}">All tasks</a>
+    <a href="{% url 'tasks:create' %}">+ New task</a>
+  </nav>
+
+  {% if messages %}
+    <ul class="messages">
+      {% for message in messages %}<li>{{ message }}</li>{% endfor %}
+    </ul>
+  {% endif %}
+
+  {% block content %}{% endblock %}
+</body>
+</html>
